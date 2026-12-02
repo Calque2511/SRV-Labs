@@ -1,0 +1,14 @@
+Scenario 1: gluttony=100, efficiency=1
+Kuka uvolili
+Eaten: 1800 3000 1200
+Dishes: 1221 21 1821
+
+Scenario 2: gluttony=100, efficiency=1000
+Kuk ne poluchil zarplatu
+Eaten: 10100 10100 10100
+Dishes: 99900 99900 99900
+
+Scenario 3: gluttony=3, efficiency=3
+Kuk uvilnelsya sam
+Eaten: 972 831 1032
+Dishes: 2973 3114 2913

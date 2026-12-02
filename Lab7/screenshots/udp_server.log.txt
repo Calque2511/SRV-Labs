@@ -1,0 +1,6 @@
+UDP server started on port 54000
+Client: Hello from client 
+Client: Test message 
+Client: #exit 
+Client: #exit
+UDP server stopped

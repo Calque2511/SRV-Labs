@@ -1,0 +1,7 @@
+TCP server started on port 54001
+Client connected
+Client: Hello from client 
+Client: Test message 
+Client: #exit 
+Client: #exit
+TCP server stopped
