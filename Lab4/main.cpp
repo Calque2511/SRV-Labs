@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <iostream>
@@ -15,6 +16,7 @@ public:
     int active_count = 3;
     int left_to_eat = 0;
     bool served = false;
+    bool can_eat[3] = {false, false, false};
     std::atomic<bool> stopped{false};
     std::string ending;
     std::mutex m;
@@ -25,23 +27,30 @@ public:
         while (true) {
             std::unique_lock<std::mutex> lock(m);
             if (stopped || !active[id]) return;
-            if (!served) {
+            if (!served || !can_eat[id]) {
                 lock.unlock();
                 std::this_thread::yield();
                 continue;
             }
-            if (dish[id] < gluttony) {
+            if (dish[id] <= 0) {
                 stopped = true;
                 ending = "Kuka uvolili";
                 return;
             }
-            dish[id] -= gluttony;
-            eaten[id] += gluttony;
+            int portion = std::min(gluttony, dish[id]);
+            dish[id] -= portion;
+            eaten[id] += portion;
+            can_eat[id] = false;
+            --left_to_eat;
             if (eaten[id] > 10000) {
                 active[id] = false;
                 --active_count;
             }
-            --left_to_eat;
+            if (dish[id] == 0) {
+                stopped = true;
+                ending = "Kuka uvolili";
+                return;
+            }
             if (active_count == 0) {
                 stopped = true;
                 ending = "Kuk ne poluchil zarplatu";
@@ -56,7 +65,10 @@ public:
             {
                 std::lock_guard<std::mutex> lock(m);
                 if (!served && active_count > 0) {
-                    for (int i = 0; i < 3; ++i) dish[i] += efficiency_factor;
+                    for (int i = 0; i < 3; ++i) {
+                        dish[i] += efficiency_factor;
+                        if (active[i]) can_eat[i] = true;
+                    }
                     left_to_eat = active_count;
                     served = true;
                 }

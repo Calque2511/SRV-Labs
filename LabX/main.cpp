@@ -19,31 +19,40 @@ struct Node {
     Node* next;
     std::uint64_t version;
 };
+struct Snapshot {
+    Node* head;
+    std::uint64_t version;
+};
 
 class LockFreeVersionedStack {
-    std::atomic<Node*> head_{nullptr};
-    std::atomic<std::uint64_t> version_{0};
+    Snapshot empty_{nullptr, 0};
+    std::atomic<Snapshot*> current_{&empty_};
     std::vector<Node*> trash_;
+    std::vector<Snapshot*> snapshots_;
 public:
     void publish(const std::vector<Position>& values, int remove_count) {
-        Node* current = head_.load(std::memory_order_relaxed);
+        Snapshot* previous = current_.load(std::memory_order_relaxed);
+        Node* current = previous->head;
         for (int i = 0; i < remove_count && current; ++i) {
             trash_.push_back(current);
             current = current->next;
         }
-        std::uint64_t next_version = version_.load(std::memory_order_relaxed) + 1;
+        std::uint64_t next_version = previous->version + 1;
         for (const Position& p : values) current = new Node{p, current, next_version};
-        head_.store(current, std::memory_order_release);
-        version_.store(next_version, std::memory_order_release);
+        Snapshot* next = new Snapshot{current, next_version};
+        snapshots_.push_back(next);
+        current_.store(next, std::memory_order_release);
     }
-    Node* snapshot() const { return head_.load(std::memory_order_acquire); }
-    std::uint64_t last_version() const { return version_.load(); }
+    const Snapshot* snapshot() const { return current_.load(std::memory_order_acquire); }
+    std::uint64_t last_version() const { return current_.load(std::memory_order_acquire)->version; }
     void clear() {
-        Node* p = head_.load();
+        Node* p = current_.load()->head;
         while (p) { Node* next = p->next; delete p; p = next; }
         for (Node* old : trash_) delete old;
+        for (Snapshot* state : snapshots_) delete state;
         trash_.clear();
-        head_ = nullptr;
+        snapshots_.clear();
+        current_ = &empty_;
     }
 };
 
@@ -77,14 +86,17 @@ int main() {
     LockFreeVersionedStack stack;
     std::atomic<bool> running{true};
     std::atomic<int> errors{0};
-    std::vector<std::uint64_t> reads(readers_num, 0);
+    std::vector<std::uint64_t> checks(readers_num, 0);
+    std::vector<std::uint64_t> versions_read(readers_num, 0);
+    std::vector<std::uint64_t> last_seen(readers_num, 0);
 
     std::thread writer([&] {
         std::mt19937 random(seed);
         std::uniform_int_distribution<int> add_random(1, 5);
         std::uniform_int_distribution<int> remove_random(0, 3);
         while (running.load()) {
-            Node* top = stack.snapshot();
+            const Snapshot* state = stack.snapshot();
+            Node* top = state->head;
             double old_x = top ? top->data.x : -step;
             std::vector<Position> added;
             int remove = 0;
@@ -113,9 +125,13 @@ int main() {
     for (int id = 0; id < readers_num; ++id) {
         readers.emplace_back([&, id] {
             while (running.load()) {
-                const Node* copy = stack.snapshot();
-                if (!check_stack(copy, step)) ++errors;
-                ++reads[id];
+                const Snapshot* copy = stack.snapshot();
+                if (!check_stack(copy->head, step)) ++errors;
+                ++checks[id];
+                if (copy->version != last_seen[id]) {
+                    ++versions_read[id];
+                    last_seen[id] = copy->version;
+                }
             }
         });
     }
@@ -137,7 +153,10 @@ int main() {
     std::cout << "Lock-free stack stress test\nN=" << N << ", h=" << step
               << ", seed=" << seed << ", duration=" << duration_sec << " s\n";
     std::cout << "Versions: " << stack.last_version() << '\n';
-    for (int i = 0; i < readers_num; ++i) std::cout << "Reader " << i + 1 << ": " << reads[i] << " versions\n";
+    for (int i = 0; i < readers_num; ++i) {
+        std::cout << "Reader " << i + 1 << ": " << versions_read[i]
+                  << " different versions, " << checks[i] << " checks total\n";
+    }
     std::cout << "Consistency errors: " << errors << '\n';
     if (samples) std::cout << "Average memory: " << memory_sum / samples << " KB\nPeak memory: " << memory_peak << " KB\n";
     stack.clear();

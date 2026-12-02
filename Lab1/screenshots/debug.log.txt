@@ -1,4 +1,4 @@
-$ main.exe (Debug)
+$ main.exe
 1.1 Correct reverse output:
 4
 3
@@ -7,13 +7,13 @@ $ main.exe (Debug)
 0
 
 1.2 10! = 3628800, repeats = 10000000
-clock time = 0.13 s
+clock time = 0.111 s
 
 1.3 Two sequential calls:
-first: 3628800, time = 0.128825 s
-second: 3628800, time = 0.125732 s
-Sequential total = 0.254618 s
+first: 3628800, time = 0.0972425 s
+second: 3628800, time = 0.101335 s
+Sequential total = 0.19862 s
 Two threads:
-t2: 3628800, time = 0.217527 s
-t1: 3628800, time = 0.217571 s
-Parallel total = 0.218657 s
+t1: 3628800, time = 0.0981252 s
+t2: 3628800, time = 0.106021 s
+Parallel total = 0.106241 s

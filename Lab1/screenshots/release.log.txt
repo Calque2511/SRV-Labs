@@ -1,4 +1,4 @@
-$ main.exe (Release)
+$ main.exe
 1.1 Correct reverse output:
 4
 3
@@ -7,13 +7,13 @@ $ main.exe (Release)
 0
 
 1.2 10! = 3628800, repeats = 10000000
-clock time = 0.002 s
+clock time = 0.015 s
 
 1.3 Two sequential calls:
-first: 3628800, time = 0.00153 s
-second: 3628800, time = 0.0015437 s
-Sequential total = 0.0030791 s
+first: 3628800, time = 0.0242023 s
+second: 3628800, time = 0.024809 s
+Sequential total = 0.0490269 s
 Two threads:
-t2: 3628800, time = 0.0039762 s
-t1: 3628800, time = 0.0040718 s
-Parallel total = 0.0048256 s
+t2: 3628800, time = 0.0331929 s
+t1: 3628800, time = 0.0345324 s
+Parallel total = 0.0347209 s
