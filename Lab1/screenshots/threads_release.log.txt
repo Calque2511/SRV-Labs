@@ -1,0 +1,9 @@
+$ build\threads.exe
+Two sequential calls:
+first: 3628800, time = 0.0302248 s
+second: 3628800, time = 0.0340304 s
+Sequential total = 0.0643642 s
+Two threads:
+t1: 3628800, time = 0.0370508 s
+t2: 3628800, time = 0.0404214 s
+Parallel total = 0.040666 s

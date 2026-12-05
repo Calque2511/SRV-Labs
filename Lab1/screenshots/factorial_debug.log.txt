@@ -1,0 +1,4 @@
+$ build-debug\factorial.exe
+10! = 3628800
+Repeats = 10000000
+Elapsed time = 0.112 s
