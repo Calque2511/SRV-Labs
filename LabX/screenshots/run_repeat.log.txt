@@ -1,0 +1,10 @@
+Lock-free stack stress test
+N=80, h=0.05, seed=2411, duration=5 s
+Versions: 648
+Reader 1: 648 different versions, 23935826 checks total
+Reader 2: 648 different versions, 23262196 checks total
+Reader 3: 648 different versions, 24293078 checks total
+Reader 4: 648 different versions, 23762356 checks total
+Consistency errors: 0
+Average memory: 5090 KB
+Peak memory: 5140 KB

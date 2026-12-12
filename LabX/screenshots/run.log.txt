@@ -1,14 +1,10 @@
-$ main.exe
 Lock-free stack stress test
 N=80, h=0.05, seed=2411, duration=5 s
-Versions: 321
-Reader 1: 320 different versions, 32775311 checks total
-Reader 2: 320 different versions, 32288602 checks total
-Reader 3: 320 different versions, 32220021 checks total
-Reader 4: 320 different versions, 33975368 checks total
+Versions: 461
+Reader 1: 461 different versions, 28163660 checks total
+Reader 2: 461 different versions, 26924752 checks total
+Reader 3: 461 different versions, 26705724 checks total
+Reader 4: 461 different versions, 27234513 checks total
 Consistency errors: 0
-Average memory: 5115 KB
-Peak memory: 5212 KB
-
-
-Exit code: 0
+Average memory: 5778 KB
+Peak memory: 5872 KB

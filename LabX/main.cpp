@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdint>
 #include <iostream>
+#include <memory>
 #include <random>
 #include <thread>
 #include <vector>
@@ -27,32 +28,29 @@ struct Snapshot {
 class LockFreeVersionedStack {
     Snapshot empty_{nullptr, 0};
     std::atomic<Snapshot*> current_{&empty_};
-    std::vector<Node*> trash_;
-    std::vector<Snapshot*> snapshots_;
+    std::vector<std::unique_ptr<Node>> nodes_;
+    std::vector<std::unique_ptr<Snapshot>> snapshots_;
 public:
     void publish(const std::vector<Position>& values, int remove_count) {
         Snapshot* previous = current_.load(std::memory_order_relaxed);
         Node* current = previous->head;
         for (int i = 0; i < remove_count && current; ++i) {
-            trash_.push_back(current);
             current = current->next;
         }
         std::uint64_t next_version = previous->version + 1;
-        for (const Position& p : values) current = new Node{p, current};
-        Snapshot* next = new Snapshot{current, next_version};
-        snapshots_.push_back(next);
-        current_.store(next, std::memory_order_release);
+        for (const Position& p : values) {
+            nodes_.push_back(std::make_unique<Node>(Node{p, current}));
+            current = nodes_.back().get();
+        }
+        snapshots_.push_back(std::make_unique<Snapshot>(Snapshot{current, next_version}));
+        current_.store(snapshots_.back().get(), std::memory_order_release);
     }
     const Snapshot* snapshot() const { return current_.load(std::memory_order_acquire); }
     std::uint64_t last_version() const { return current_.load(std::memory_order_acquire)->version; }
     void clear() {
-        Node* p = current_.load()->head;
-        while (p) { Node* next = p->next; delete p; p = next; }
-        for (Node* old : trash_) delete old;
-        for (Snapshot* state : snapshots_) delete state;
-        trash_.clear();
+        current_.store(&empty_, std::memory_order_relaxed);
         snapshots_.clear();
-        current_ = &empty_;
+        nodes_.clear();
     }
 };
 
