@@ -1,12 +1,10 @@
+#include <chrono>
 #include <coroutine>
 #include <iomanip>
 #include <iostream>
 #include <string>
+#include <string_view>
 #include <thread>
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <windows.h>
 
 struct Task {
     struct promise_type {
@@ -30,24 +28,28 @@ struct Task {
 
 Task long_computation(int steps) {
     for (int i = 1; i <= steps; ++i) {
-        Sleep(20);
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
         co_yield i;
     }
 }
 
-void print_progress(int current, int total) {
-    const std::string name = "ZAKHAR";
-    const int width = 48;
-    float percent = static_cast<float>(current) / total * 100.f;
-    size_t filled = static_cast<size_t>(percent / 100.f * width);
+void print_progress(int current, int total, std::string_view name) {
+    const size_t width = name.size() * 5;
+    const size_t filled = static_cast<size_t>(current) * width / total;
+    const double percent = 100.0 * current / total;
     std::string bar(width, ' ');
     for (size_t i = 0; i < filled; ++i) bar[i] = name[i % name.size()];
-    if (filled > 0 && filled < width) bar[filled] = '>';
-    std::cout << "\r[" << bar << "] " << std::fixed << std::setprecision(1) << percent << "%";
+    std::cout << "\r[" << bar << "] " << std::setw(5)
+              << std::fixed << std::setprecision(1) << percent << "%";
     std::cout.flush();
 }
 
-int main() {
+int main(int argc, char* argv[]) {
+    const std::string_view name = argc > 1 ? argv[1] : "ZAKHAR";
+    if (name.empty()) {
+        std::cerr << "Name must not be empty.\n";
+        return 1;
+    }
     auto show_number = [](int number) -> Task {
         std::cout << "My number: " << number << '\n';
         co_return;
@@ -59,8 +61,7 @@ int main() {
     while (!coro.done()) {
         coro.resume();
         if (coro.done()) break;
-        print_progress(coro.value(), total_steps);
-        std::this_thread::yield();
+        print_progress(coro.value(), total_steps, name);
     }
     std::cout << "\nDONE\n";
 }

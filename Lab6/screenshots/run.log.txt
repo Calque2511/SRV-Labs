@@ -1,7 +1,36 @@
 $ main.exe
 My number: 2411
-[Z>                                              ] 3.3%[ZAK>                                            ] 6.7%[ZAKH>                                           ] 10.0%[ZAKHAR>                                         ] 13.3%[ZAKHARZA>                                       ] 16.7%[ZAKHARZAK>                                      ] 20.0%[ZAKHARZAKHA>                                    ] 23.3%[ZAKHARZAKHAR>                                   ] 26.7%[ZAKHARZAKHARZA>                                 ] 30.0%[ZAKHARZAKHARZAKH>                               ] 33.3%[ZAKHARZAKHARZAKHA>                              ] 36.7%[ZAKHARZAKHARZAKHARZ>                            ] 40.0%[ZAKHARZAKHARZAKHARZA>                           ] 43.3%[ZAKHARZAKHARZAKHARZAKH>                         ] 46.7%[ZAKHARZAKHARZAKHARZAKHAR>                       ] 50.0%[ZAKHARZAKHARZAKHARZAKHARZ>                      ] 53.3%[ZAKHARZAKHARZAKHARZAKHARZAK>                    ] 56.7%[ZAKHARZAKHARZAKHARZAKHARZAKH>                   ] 60.0%[ZAKHARZAKHARZAKHARZAKHARZAKHAR>                 ] 63.3%[ZAKHARZAKHARZAKHARZAKHARZAKHARZA>               ] 66.7%[ZAKHARZAKHARZAKHARZAKHARZAKHARZAK>              ] 70.0%[ZAKHARZAKHARZAKHARZAKHARZAKHARZAKHA>            ] 73.3%[ZAKHARZAKHARZAKHARZAKHARZAKHARZAKHAR>           ] 76.7%[ZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZA>         ] 80.0%[ZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZAK>        ] 83.3%[ZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZAKHA>      ] 86.7%[ZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZ>    ] 90.0%[ZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZA>   ] 93.3%[ZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZAKH> ] 96.7%[ZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZAKHARZAKHAR] 100.0%
-DONE
 
+[Z                             ]   3.3%
+[ZA                            ]   6.7%
+[ZAK                           ]  10.0%
+[ZAKH                          ]  13.3%
+[ZAKHA                         ]  16.7%
+[ZAKHAR                        ]  20.0%
+[ZAKHARZ                       ]  23.3%
+[ZAKHARZA                      ]  26.7%
+[ZAKHARZAK                     ]  30.0%
+[ZAKHARZAKH                    ]  33.3%
+[ZAKHARZAKHA                   ]  36.7%
+[ZAKHARZAKHAR                  ]  40.0%
+[ZAKHARZAKHARZ                 ]  43.3%
+[ZAKHARZAKHARZA                ]  46.7%
+[ZAKHARZAKHARZAK               ]  50.0%
+[ZAKHARZAKHARZAKH              ]  53.3%
+[ZAKHARZAKHARZAKHA             ]  56.7%
+[ZAKHARZAKHARZAKHAR            ]  60.0%
+[ZAKHARZAKHARZAKHARZ           ]  63.3%
+[ZAKHARZAKHARZAKHARZA          ]  66.7%
+[ZAKHARZAKHARZAKHARZAK         ]  70.0%
+[ZAKHARZAKHARZAKHARZAKH        ]  73.3%
+[ZAKHARZAKHARZAKHARZAKHA       ]  76.7%
+[ZAKHARZAKHARZAKHARZAKHAR      ]  80.0%
+[ZAKHARZAKHARZAKHARZAKHARZ     ]  83.3%
+[ZAKHARZAKHARZAKHARZAKHARZA    ]  86.7%
+[ZAKHARZAKHARZAKHARZAKHARZAK   ]  90.0%
+[ZAKHARZAKHARZAKHARZAKHARZAKH  ]  93.3%
+[ZAKHARZAKHARZAKHARZAKHARZAKHA ]  96.7%
+[ZAKHARZAKHARZAKHARZAKHARZAKHAR] 100.0%
+DONE
 
 Exit code: 0
