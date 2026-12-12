@@ -1,0 +1,6 @@
+$ udp_server.exe
+UDP server started on port 54000
+Client: Hello UDP
+Client: Second UDP message
+Client: #exit
+UDP server stopped

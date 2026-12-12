@@ -1,0 +1,117 @@
+Verification date: 2026-12-09
+Sources unchanged; earlier evidence retained.
+
+=== Lab2-Debug-1 ===
+$ main.exe 
+t1: 0.026944420000
+t2: 0.027702365000
+t3: 0.027224015000
+
+
+Exit code: 0
+
+=== Lab2-Debug-2 ===
+$ main.exe 
+t1: 0.026818121000
+t2: 0.027187046000
+t3: 0.027013386000
+
+
+Exit code: 0
+
+=== Lab2-Debug-3 ===
+$ main.exe 
+t1: 0.028289259000
+t2: 0.028281752000
+t3: 0.028275951000
+
+
+Exit code: 0
+
+=== Lab2-Debug-unlocked-1 ===
+$ main.exe --no-mutex
+Run without mutex
+t1: t3: 0.027722133000t2: 
+0.028221969000
+0.028368494000
+
+
+Exit code: 0
+
+=== Lab2-Debug-unlocked-2 ===
+$ main.exe --no-mutex
+Run without mutex
+t1: t2: 0.027337642000
+0.027159716000
+t3: 0.027693892000
+
+
+Exit code: 0
+
+=== Lab2-Debug-unlocked-3 ===
+$ main.exe --no-mutex
+Run without mutex
+t1: t2: 0.028200698000
+t3: 0.028143805000
+0.027930165000
+
+
+Exit code: 0
+
+=== Lab2-Release-1 ===
+$ main.exe 
+t1: 0.032697741000
+t2: 0.032714594000
+t3: 0.032785332000
+
+
+Exit code: 0
+
+=== Lab2-Release-2 ===
+$ main.exe 
+t1: 0.032728094000
+t2: 0.032798465000
+t3: 0.032737844000
+
+
+Exit code: 0
+
+=== Lab2-Release-3 ===
+$ main.exe 
+t1: 0.032910809000
+t2: 0.032817291000
+t3: 0.032644935000
+
+
+Exit code: 0
+
+=== Lab2-Release-unlocked-1 ===
+$ main.exe --no-mutex
+Run without mutex
+t1: t2: 0.032748031000t3: 
+0.032726740000
+0.032616343000
+
+
+Exit code: 0
+
+=== Lab2-Release-unlocked-2 ===
+$ main.exe --no-mutex
+Run without mutex
+t1: t3: 0.032451625000t2: 
+0.032461917000
+0.032469841000
+
+
+Exit code: 0
+
+=== Lab2-Release-unlocked-3 ===
+$ main.exe --no-mutex
+Run without mutex
+t1: t2: 0.032712200000
+t3: 0.032975346000
+0.032881066000
+
+
+Exit code: 0
+

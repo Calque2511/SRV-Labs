@@ -1,0 +1,19 @@
+$ main.exe
+Scenario 1: gluttony=3001, efficiency=1
+Кука уволили
+Eaten: 0 3001 0
+Dishes: 3001 0 3001
+
+Scenario 2: gluttony=10100, efficiency=10100
+Кук не получил зарплату.
+Eaten: 10100 10100 10100
+Dishes: 3000 3000 3000
+
+Scenario 3: gluttony=3, efficiency=3
+Кук уволился сам!
+Eaten: 951 951 951
+Dishes: 3000 3000 3000
+
+
+
+Exit code: 0

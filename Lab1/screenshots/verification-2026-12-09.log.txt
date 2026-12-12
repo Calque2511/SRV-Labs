@@ -1,0 +1,71 @@
+Verification date: 2026-12-09
+Sources unchanged; earlier evidence retained.
+
+=== Lab1-factorial-Debug ===
+$ factorial.exe 
+10! = 3628800
+Repeats = 10000000
+Elapsed time = 0.078 s
+
+
+Exit code: 0
+
+=== Lab1-factorial-Release ===
+$ factorial.exe 
+10! = 3628800
+Repeats = 10000000
+Elapsed time = 0.023 s
+
+
+Exit code: 0
+
+=== Lab1-original-Debug ===
+$ original.exe 
+4
+3
+2
+1
+0
+
+
+Exit code: 3
+
+=== Lab1-original-Release ===
+$ original.exe 
+4
+3
+2
+1
+0
+
+
+Exit code: 3221225477
+
+=== Lab1-threads-Debug ===
+$ threads.exe 
+Two sequential calls:
+first: 3628800, time = 0.0953938 s
+second: 3628800, time = 0.0943921 s
+Sequential total = 0.189866 s
+Two threads:
+t2: 3628800, time = 0.0932284 s
+t1: 3628800, time = 0.0989262 s
+Parallel total = 0.0991355 s
+
+
+Exit code: 0
+
+=== Lab1-threads-Release ===
+$ threads.exe 
+Two sequential calls:
+first: 3628800, time = 0.0266738 s
+second: 3628800, time = 0.026352 s
+Sequential total = 0.0530943 s
+Two threads:
+t1: 3628800, time = 0.0350556 s
+t2: 3628800, time = 0.0395873 s
+Parallel total = 0.0397932 s
+
+
+Exit code: 0
+

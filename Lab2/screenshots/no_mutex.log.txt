@@ -1,0 +1,19 @@
+Debug, run 1
+$ main.exe --no-mutex
+Run without mutex
+t2t1: : t3: 0.1759305690000.176804748000
+
+0.178574264000
+
+
+Exit code: 0
+
+Debug, run 2
+$ main.exe --no-mutex
+Run without mutex
+t1: t2: t3: 0.1727962040000.1729659290000.175764526000
+
+
+
+
+Exit code: 0

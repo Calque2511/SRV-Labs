@@ -1,0 +1,17 @@
+build*/
+.vs/
+.vscode/
+*.user
+*.suo
+*.pdb
+*.ilk
+*.obj
+*.o
+*.exe
+__pycache__/
+*.pyc
+*.tmp
+~$*.docx
+Thumbs.db
+.DS_Store
+!screenshots/*.png

@@ -1,0 +1,23 @@
+Сборки для замеров, выполненных 11 декабря 2026 года.
+Среда: Windows 11, PowerShell, CMake 4.4.4, Ninja, GCC 16.2.0 (MinGW-w64).
+Хеши использованных исходников (SHA-256):
+5514c466e9dd5dfebc1572d0f12e638b63a758df321b98fd2e27061ee0a7d0d1  main.cpp
+c85d22cc513fc8b8ab0ca614f657df18aad0a790cd30ca4a179740e6f7df8e57  CMakeLists.txt
+
+Debug: debug.log.txt
+  cmake -S Lab2 -B Lab2/build-clock-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+  cmake --build Lab2/build-clock-debug --target main
+  ./Lab2/build-clock-debug/main.exe
+  SHA-256 сохранённого main.exe: b3664baafd8268306caf20431365b287ab85cab082ec3152815ba311a9a151b1
+  Импорт: msvcrt.dll → clock (objdump -p).
+
+Release: release.log.txt
+  cmake -S Lab2 -B Lab2/build-clock-release -G Ninja -DCMAKE_BUILD_TYPE=Release
+  cmake --build Lab2/build-clock-release --target main
+  ./Lab2/build-clock-release/main.exe
+  SHA-256 сохранённого main.exe: 7abe407fb67fc9d13d93fcc934312d493af133e42f73af0150a160f186b04396
+  Импорт: msvcrt.dll → clock (objdump -p).
+
+no_mutex.log.txt: два запуска того же Debug-бинарника с аргументом --no-mutex.
+
+Журналы verification-2026-12-09.log.txt относятся к более ранним сборкам и не использованы в этих замерах.

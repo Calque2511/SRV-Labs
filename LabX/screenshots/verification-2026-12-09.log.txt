@@ -1,0 +1,35 @@
+Verification date: 2026-12-09
+Sources unchanged; earlier evidence retained.
+
+=== LabX-1 ===
+$ main.exe 
+Lock-free stack stress test
+N=80, h=0.05, seed=2411, duration=5 s
+Versions: 321
+Reader 1: 321 different versions, 30336078 checks total
+Reader 2: 321 different versions, 30853484 checks total
+Reader 3: 321 different versions, 29177297 checks total
+Reader 4: 321 different versions, 29267114 checks total
+Consistency errors: 0
+Average memory: 5034 KB
+Peak memory: 5136 KB
+
+
+Exit code: 0
+
+=== LabX-2 ===
+$ main.exe 
+Lock-free stack stress test
+N=80, h=0.05, seed=2411, duration=5 s
+Versions: 324
+Reader 1: 324 different versions, 30014898 checks total
+Reader 2: 324 different versions, 29352369 checks total
+Reader 3: 324 different versions, 30263796 checks total
+Reader 4: 324 different versions, 30159004 checks total
+Consistency errors: 0
+Average memory: 3893 KB
+Peak memory: 3924 KB
+
+
+Exit code: 0
+
