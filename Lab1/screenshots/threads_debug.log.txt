@@ -1,10 +1,13 @@
-Debug / GCC (MinGW-w64)
-$ threads.exe [stdin: 0]
+Sequential, stdin=1
 0 - both, 1 - sequential, 2 - parallel
 Two sequential calls:
 Answers: 3628800, 3628800
-Sequential total = 0.187 s
+Sequential total = 0.179 s
+Sequential steady_clock = 0.178477 s
+
+Parallel, stdin=2
+0 - both, 1 - sequential, 2 - parallel
 Two threads:
 Answers: 3628800, 3628800
-Parallel total = 0.168 s
-Exit code: 0
+Parallel total = 0.123 s
+Parallel steady_clock = 0.124195 s
