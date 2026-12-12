@@ -4,11 +4,13 @@
 #include <chrono>
 #include <iostream>
 #include <functional>
+#include <string>
 #include <thread>
 
 using namespace std;
 
-void run_factorial(int count, unsigned int n, unsigned long long& answer) {
+void Func(std::string name, unsigned int n, int count, unsigned long long& answer) {
+    (void)name;
     for (int i = 0; i < count; ++i) answer = factorial(n);
 }
 
@@ -27,8 +29,8 @@ int main() {
         cout << "Two sequential calls:\n";
         clock_t seq_begin = clock();
         auto seq_wall_begin = std::chrono::steady_clock::now();
-        run_factorial(repeats, number, a);
-        run_factorial(repeats, number, b);
+        Func("seq1", number, repeats, a);
+        Func("seq2", number, repeats, b);
         auto seq_wall_end = std::chrono::steady_clock::now();
         double seq_time = double(clock() - seq_begin) / CLOCKS_PER_SEC;
         double seq_wall = std::chrono::duration<double>(seq_wall_end - seq_wall_begin).count();
@@ -41,8 +43,8 @@ int main() {
         cout << "Two threads:\n";
         clock_t par_begin = clock();
         auto par_wall_begin = std::chrono::steady_clock::now();
-        thread t1(run_factorial, repeats, number, ref(a));
-        thread t2(run_factorial, repeats, number, ref(b));
+        thread t1(Func, "t1", number, repeats, ref(a));
+        thread t2(Func, "t2", number, repeats, ref(b));
         t1.join();
         t2.join();
         auto par_wall_end = std::chrono::steady_clock::now();

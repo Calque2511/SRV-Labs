@@ -1,33 +1,33 @@
 Пять повторов каждого режима после добавления steady_clock.
 
 Debug / Sequential / stdin: 1
-1. clock=0.179000 s, steady_clock=0.178477 s, whole=0.204007 s, exit=0
-2. clock=0.180000 s, steady_clock=0.178883 s, whole=0.199957 s, exit=0
-3. clock=0.172000 s, steady_clock=0.173300 s, whole=0.194764 s, exit=0
-4. clock=0.179000 s, steady_clock=0.180420 s, whole=0.201885 s, exit=0
-5. clock=0.171000 s, steady_clock=0.175121 s, whole=0.196178 s, exit=0
-Медиана: clock=0.179000 s, steady_clock=0.178477 s, whole=0.199957 s
+1. clock=0.218000 s, steady_clock=0.217617 s, whole=0.681849 s, exit=0
+2. clock=0.215000 s, steady_clock=0.214633 s, whole=0.241936 s, exit=0
+3. clock=0.217000 s, steady_clock=0.216138 s, whole=0.242983 s, exit=0
+4. clock=0.207000 s, steady_clock=0.207115 s, whole=0.232254 s, exit=0
+5. clock=0.199000 s, steady_clock=0.198409 s, whole=0.222073 s, exit=0
+Медиана: clock=0.215000 s, steady_clock=0.214633 s, whole=0.241936 s
 
 Debug / Parallel / stdin: 2
-1. clock=0.123000 s, steady_clock=0.124195 s, whole=0.145333 s, exit=0
-2. clock=0.125000 s, steady_clock=0.125591 s, whole=0.146870 s, exit=0
-3. clock=0.143000 s, steady_clock=0.143556 s, whole=0.165751 s, exit=0
-4. clock=0.135000 s, steady_clock=0.135245 s, whole=0.156241 s, exit=0
-5. clock=0.128000 s, steady_clock=0.130830 s, whole=0.151992 s, exit=0
-Медиана: clock=0.128000 s, steady_clock=0.130830 s, whole=0.151992 s
+1. clock=0.155000 s, steady_clock=0.155500 s, whole=0.179396 s, exit=0
+2. clock=0.158000 s, steady_clock=0.157877 s, whole=0.181259 s, exit=0
+3. clock=0.153000 s, steady_clock=0.153361 s, whole=0.176344 s, exit=0
+4. clock=0.157000 s, steady_clock=0.158818 s, whole=0.182234 s, exit=0
+5. clock=0.156000 s, steady_clock=0.155474 s, whole=0.178568 s, exit=0
+Медиана: clock=0.156000 s, steady_clock=0.155500 s, whole=0.179396 s
 
 Release / Sequential / stdin: 1
-1. clock=0.070000 s, steady_clock=0.070521 s, whole=0.093105 s, exit=0
-2. clock=0.065000 s, steady_clock=0.068925 s, whole=0.089203 s, exit=0
-3. clock=0.066000 s, steady_clock=0.068957 s, whole=0.089351 s, exit=0
-4. clock=0.067000 s, steady_clock=0.068123 s, whole=0.089018 s, exit=0
-5. clock=0.067000 s, steady_clock=0.065125 s, whole=0.085134 s, exit=0
-Медиана: clock=0.067000 s, steady_clock=0.068925 s, whole=0.089203 s
+1. clock=0.064000 s, steady_clock=0.063454 s, whole=0.215133 s, exit=0
+2. clock=0.061000 s, steady_clock=0.062562 s, whole=0.084383 s, exit=0
+3. clock=0.063000 s, steady_clock=0.062244 s, whole=0.084072 s, exit=0
+4. clock=0.064000 s, steady_clock=0.065772 s, whole=0.087995 s, exit=0
+5. clock=0.061000 s, steady_clock=0.061996 s, whole=0.089322 s, exit=0
+Медиана: clock=0.063000 s, steady_clock=0.062562 s, whole=0.087995 s
 
 Release / Parallel / stdin: 2
-1. clock=0.041000 s, steady_clock=0.043720 s, whole=0.064485 s, exit=0
-2. clock=0.041000 s, steady_clock=0.040361 s, whole=0.060917 s, exit=0
-3. clock=0.035000 s, steady_clock=0.037151 s, whole=0.058065 s, exit=0
-4. clock=0.051000 s, steady_clock=0.054304 s, whole=0.074941 s, exit=0
-5. clock=0.034000 s, steady_clock=0.036060 s, whole=0.056536 s, exit=0
-Медиана: clock=0.041000 s, steady_clock=0.040361 s, whole=0.060917 s
+1. clock=0.055000 s, steady_clock=0.055947 s, whole=0.077454 s, exit=0
+2. clock=0.045000 s, steady_clock=0.045334 s, whole=0.066773 s, exit=0
+3. clock=0.056000 s, steady_clock=0.056941 s, whole=0.080087 s, exit=0
+4. clock=0.041000 s, steady_clock=0.041373 s, whole=0.063529 s, exit=0
+5. clock=0.061000 s, steady_clock=0.060395 s, whole=0.082303 s, exit=0
+Медиана: clock=0.055000 s, steady_clock=0.055947 s, whole=0.077454 s

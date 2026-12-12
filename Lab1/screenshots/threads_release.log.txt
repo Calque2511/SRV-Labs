@@ -2,12 +2,12 @@ Sequential, stdin=1
 0 - both, 1 - sequential, 2 - parallel
 Two sequential calls:
 Answers: 3628800, 3628800
-Sequential total = 0.07 s
-Sequential steady_clock = 0.070521 s
+Sequential total = 0.064 s
+Sequential steady_clock = 0.0634538 s
 
 Parallel, stdin=2
 0 - both, 1 - sequential, 2 - parallel
 Two threads:
 Answers: 3628800, 3628800
-Parallel total = 0.041 s
-Parallel steady_clock = 0.0437199 s
+Parallel total = 0.055 s
+Parallel steady_clock = 0.0559466 s
