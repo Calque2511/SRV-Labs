@@ -1,19 +1,23 @@
-Debug, run 1
-$ main.exe --no-mutex
-Run without mutex
-t2t1: : t3: 0.1759305690000.176804748000
-
-0.178574264000
-
-
+Run 1
+$ no_mutex.exe
+t1: t2: 0.173843
+0.171235
+t3: 0.173039
 Exit code: 0
+Elapsed (external): 1.120 s
 
-Debug, run 2
-$ main.exe --no-mutex
-Run without mutex
-t1: t2: t3: 0.1727962040000.1729659290000.175764526000
-
-
-
-
+Run 2
+$ no_mutex.exe
+t1: t2: t3: 0.175875
+0.177904
+0.173893
 Exit code: 0
+Elapsed (external): 1.029 s
+
+Run 3
+$ no_mutex.exe
+t3t1: : t2: 0.1737290.173257
+
+0.17157
+Exit code: 0
+Elapsed (external): 1.022 s

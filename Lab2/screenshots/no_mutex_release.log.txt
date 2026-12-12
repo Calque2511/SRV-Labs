@@ -1,0 +1,22 @@
+Run 1
+$ no_mutex.exe
+t3: t2: t1: 0.17365
+0.1724580.173713
+Exit code: 0
+Elapsed (external): 1.120 s
+
+Run 2
+$ no_mutex.exe
+t3: t1: 0.172532
+t2: 0.176116
+0.173861
+Exit code: 0
+Elapsed (external): 1.025 s
+
+Run 3
+$ no_mutex.exe
+t3: t2: t1: 0.172403
+0.173633
+0.174157
+Exit code: 0
+Elapsed (external): 1.029 s
