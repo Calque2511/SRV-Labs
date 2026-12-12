@@ -1,5 +1,7 @@
 #include <algorithm>
 #include <atomic>
+#include <chrono>
+#include <condition_variable>
 #include <iostream>
 #include <mutex>
 #include <string>
@@ -33,24 +35,22 @@ public:
     int left_to_eat = 0;
     bool served = false;
     bool can_eat[3] = {false, false, false};
-    std::atomic<bool> stopped{false};
+    bool stopped = false;
     std::string ending;
     SpinMutex m;
+    std::condition_variable_any changed;
 
     Dinner(int g, int e) : gluttony(g), efficiency_factor(e) {}
 
     void fat_guy(int id) {
         while (true) {
             std::unique_lock<SpinMutex> lock(m);
+            changed.wait(lock, [&] { return stopped || !active[id] || (served && can_eat[id]); });
             if (stopped || !active[id]) return;
-            if (!served || !can_eat[id]) {
-                lock.unlock();
-                std::this_thread::yield();
-                continue;
-            }
             if (dish[id] <= 0) {
                 stopped = true;
                 ending = "Кука уволили";
+                changed.notify_all();
                 return;
             }
             int portion = std::min(gluttony, dish[id]);
@@ -65,31 +65,35 @@ public:
             if (dish[id] == 0) {
                 stopped = true;
                 ending = "Кука уволили";
+                changed.notify_all();
                 return;
             }
             if (active_count == 0) {
                 stopped = true;
                 ending = "Кук не получил зарплату.";
+                changed.notify_all();
                 return;
             }
-            if (left_to_eat == 0) served = false;
+            if (left_to_eat == 0) {
+                served = false;
+                changed.notify_all();
+            }
         }
     }
 
     void cook() {
-        while (!stopped) {
-            {
-                std::lock_guard<SpinMutex> lock(m);
-                if (stopped) return;
-                if (!served && active_count > 0) {
-                    for (int i = 0; i < 3; ++i) {
-                        dish[i] += efficiency_factor;
-                        if (active[i]) can_eat[i] = true;
-                    }
-                    left_to_eat = active_count;
-                    served = true;
-                }
+        while (true) {
+            std::unique_lock<SpinMutex> lock(m);
+            changed.wait(lock, [&] { return stopped || !served; });
+            if (stopped) return;
+            for (int i = 0; i < 3; ++i) {
+                dish[i] += efficiency_factor;
+                if (active[i]) can_eat[i] = true;
             }
+            left_to_eat = active_count;
+            served = true;
+            lock.unlock();
+            changed.notify_all();
             Sleep(10);
         }
     }
@@ -98,14 +102,15 @@ public:
         std::thread guys[3];
         for (int i = 0; i < 3; ++i) guys[i] = std::thread(&Dinner::fat_guy, this, i);
         std::thread kitchen(&Dinner::cook, this);
-        Sleep(5000);
         {
-            std::lock_guard<SpinMutex> lock(m);
+            std::unique_lock<SpinMutex> lock(m);
+            changed.wait_for(lock, std::chrono::seconds(5), [&] { return stopped; });
             if (!stopped) {
                 stopped = true;
                 ending = "Кук уволился сам!";
             }
         }
+        changed.notify_all();
         for (auto& guy : guys) guy.join();
         kitchen.join();
         std::cout << ending << "\nEaten: " << eaten[0] << " " << eaten[1] << " " << eaten[2]

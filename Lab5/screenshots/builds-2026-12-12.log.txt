@@ -1,0 +1,15 @@
+Проверка ЛР5, 12 декабря 2026 года.
+Windows, CMake 4.4.4, Ninja, GCC 16.2.0 (MinGW-w64).
+Debug и Release собраны из текущего Lab5/main.cpp.
+Каждая сборка запущена трижды; все 6 запусков завершились с кодом 0.
+Проверены три исхода, сохранение баланса на трёх тарелках и значения сценария 2.
+Для сценария 3 длительность ограничена пятью секундами.
+
+SHA-256 main.cpp: 0106b5c34666dd080ab464a7d57a0daea8722abadab649b7c23bb2a139875e0a
+SHA-256 CMakeLists.txt: ed37a854e68908da7ebc972014cf0996d4add2a134f441884fa285b486c2fef3
+
+Debug main.exe SHA-256: e24d7e6ac906332b6521db12a26c2c980eeb25fb2df56082179e8063a9c08bec
+Журнал: run_debug.log.txt
+
+Release main.exe SHA-256: f8cd73fc6e271e95e29f12f30c736b9b9427aa2a3b553f59c662e166be5aa3d4
+Журнал: run.log.txt
