@@ -1,5 +1,5 @@
 Verification date: 2026-12-09
-Sources unchanged; earlier evidence retained.
+Архив проверки от 9 декабря. Замер Release 0.023 с выполнен отдельно от запуска 0.032 с на рис. 3 и в factorial_release.log.txt.
 
 === Lab1-factorial-Debug ===
 $ factorial.exe 
