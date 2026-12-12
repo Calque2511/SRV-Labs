@@ -1,14 +1,15 @@
+#include <functional>
 #include <iostream>
 #include <mutex>
 #include <string>
 #include <thread>
 
-int coins = 0;
+int coins = 101;
 int Bob_coins = 0;
 int Tom_coins = 0;
 int dead_coins = 0;
 bool bob_turn = true;
-int initial_coins = 0;
+int initial_coins = 101;
 std::mutex m;
 
 void coin_sharing(std::string name, int& thief_coins, int& companion_coins) {
