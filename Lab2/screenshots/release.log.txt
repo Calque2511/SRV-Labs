@@ -1,23 +1,23 @@
 Run 1
 $ main.exe
-t2: 0.174094
-t1: 0.171924
-t3: 0.173572
+t3: 0.139351
+t1: 0.133084
+t2: 0.13781
 Exit code: 0
-Elapsed (external): 1.110 s
+Elapsed (external): 1.097 s
 
 Run 2
 $ main.exe
-t2: 0.171268
-t3: 0.171963
-t1: 0.174828
+t3: 0.130097
+t1: 0.135231
+t2: 0.139919
 Exit code: 0
-Elapsed (external): 1.021 s
+Elapsed (external): 1.024 s
 
 Run 3
 $ main.exe
-t3: 0.174582
-t2: 0.175606
-t1: 0.171384
+t3: 0.167938
+t1: 0.166972
+t2: 0.164214
 Exit code: 0
-Elapsed (external): 1.018 s
+Elapsed (external): 1.021 s

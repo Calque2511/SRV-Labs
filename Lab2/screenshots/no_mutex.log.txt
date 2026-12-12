@@ -1,23 +1,22 @@
 Run 1
 $ no_mutex.exe
-t1: t2: 0.173843
-0.171235
-t3: 0.173039
+t2t1: t3: : 0.157683
+0.163167
+0.159363
 Exit code: 0
-Elapsed (external): 1.120 s
+Elapsed (external): 1.116 s
 
 Run 2
 $ no_mutex.exe
-t1: t2: t3: 0.175875
-0.177904
-0.173893
+t1t3: : t2: 0.1601310.162312
+0.158761
 Exit code: 0
-Elapsed (external): 1.029 s
+Elapsed (external): 1.020 s
 
 Run 3
 $ no_mutex.exe
-t3t1: : t2: 0.1737290.173257
-
-0.17157
+t3t1: t2: : 0.164964
+0.166369
+0.165804
 Exit code: 0
-Elapsed (external): 1.022 s
+Elapsed (external): 1.037 s
