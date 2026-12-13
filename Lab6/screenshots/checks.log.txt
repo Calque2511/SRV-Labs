@@ -1,0 +1,154 @@
+Lab 6 | additional runs | Windows 11 | GCC 16.2.0 | see build-check.log.txt
+External durations measured with perf_counter from process creation through exit.
+
+2026-12-13T19:32:50+03:00 | Debug | main.exe
+My number: 2411
+
+[Z                             ]   3.3%
+[ZA                            ]   6.7%
+[ZAK                           ]  10.0%
+[ZAKH                          ]  13.3%
+[ZAKHA                         ]  16.7%
+[ZAKHAR                        ]  20.0%
+[ZAKHARZ                       ]  23.3%
+[ZAKHARZA                      ]  26.7%
+[ZAKHARZAK                     ]  30.0%
+[ZAKHARZAKH                    ]  33.3%
+[ZAKHARZAKHA                   ]  36.7%
+[ZAKHARZAKHAR                  ]  40.0%
+[ZAKHARZAKHARZ                 ]  43.3%
+[ZAKHARZAKHARZA                ]  46.7%
+[ZAKHARZAKHARZAK               ]  50.0%
+[ZAKHARZAKHARZAKH              ]  53.3%
+[ZAKHARZAKHARZAKHA             ]  56.7%
+[ZAKHARZAKHARZAKHAR            ]  60.0%
+[ZAKHARZAKHARZAKHARZ           ]  63.3%
+[ZAKHARZAKHARZAKHARZA          ]  66.7%
+[ZAKHARZAKHARZAKHARZAK         ]  70.0%
+[ZAKHARZAKHARZAKHARZAKH        ]  73.3%
+[ZAKHARZAKHARZAKHARZAKHA       ]  76.7%
+[ZAKHARZAKHARZAKHARZAKHAR      ]  80.0%
+[ZAKHARZAKHARZAKHARZAKHARZ     ]  83.3%
+[ZAKHARZAKHARZAKHARZAKHARZA    ]  86.7%
+[ZAKHARZAKHARZAKHARZAKHARZAK   ]  90.0%
+[ZAKHARZAKHARZAKHARZAKHARZAKH  ]  93.3%
+[ZAKHARZAKHARZAKHARZAKHARZAKHA ]  96.7%
+[ZAKHARZAKHARZAKHARZAKHARZAKHAR] 100.0%
+DONE
+Exit code: 0 | Elapsed (external): 1.044850 s
+
+2026-12-13T19:32:51+03:00 | Debug | main.exe IVAN
+My number: 2411
+
+[                    ]   3.3%
+[I                   ]   6.7%
+[IV                  ]  10.0%
+[IV                  ]  13.3%
+[IVA                 ]  16.7%
+[IVAN                ]  20.0%
+[IVAN                ]  23.3%
+[IVANI               ]  26.7%
+[IVANIV              ]  30.0%
+[IVANIV              ]  33.3%
+[IVANIVA             ]  36.7%
+[IVANIVAN            ]  40.0%
+[IVANIVAN            ]  43.3%
+[IVANIVANI           ]  46.7%
+[IVANIVANIV          ]  50.0%
+[IVANIVANIV          ]  53.3%
+[IVANIVANIVA         ]  56.7%
+[IVANIVANIVAN        ]  60.0%
+[IVANIVANIVAN        ]  63.3%
+[IVANIVANIVANI       ]  66.7%
+[IVANIVANIVANIV      ]  70.0%
+[IVANIVANIVANIV      ]  73.3%
+[IVANIVANIVANIVA     ]  76.7%
+[IVANIVANIVANIVAN    ]  80.0%
+[IVANIVANIVANIVAN    ]  83.3%
+[IVANIVANIVANIVANI   ]  86.7%
+[IVANIVANIVANIVANIV  ]  90.0%
+[IVANIVANIVANIVANIV  ]  93.3%
+[IVANIVANIVANIVANIVA ]  96.7%
+[IVANIVANIVANIVANIVAN] 100.0%
+DONE
+Exit code: 0 | Elapsed (external): 0.950033 s
+
+2026-12-13T19:32:52+03:00 | Debug | main.exe ""
+Name must not be empty.
+Exit code: 1 | Elapsed (external): 0.017883 s
+
+2026-12-13T19:32:52+03:00 | Release | main.exe
+My number: 2411
+
+[Z                             ]   3.3%
+[ZA                            ]   6.7%
+[ZAK                           ]  10.0%
+[ZAKH                          ]  13.3%
+[ZAKHA                         ]  16.7%
+[ZAKHAR                        ]  20.0%
+[ZAKHARZ                       ]  23.3%
+[ZAKHARZA                      ]  26.7%
+[ZAKHARZAK                     ]  30.0%
+[ZAKHARZAKH                    ]  33.3%
+[ZAKHARZAKHA                   ]  36.7%
+[ZAKHARZAKHAR                  ]  40.0%
+[ZAKHARZAKHARZ                 ]  43.3%
+[ZAKHARZAKHARZA                ]  46.7%
+[ZAKHARZAKHARZAK               ]  50.0%
+[ZAKHARZAKHARZAKH              ]  53.3%
+[ZAKHARZAKHARZAKHA             ]  56.7%
+[ZAKHARZAKHARZAKHAR            ]  60.0%
+[ZAKHARZAKHARZAKHARZ           ]  63.3%
+[ZAKHARZAKHARZAKHARZA          ]  66.7%
+[ZAKHARZAKHARZAKHARZAK         ]  70.0%
+[ZAKHARZAKHARZAKHARZAKH        ]  73.3%
+[ZAKHARZAKHARZAKHARZAKHA       ]  76.7%
+[ZAKHARZAKHARZAKHARZAKHAR      ]  80.0%
+[ZAKHARZAKHARZAKHARZAKHARZ     ]  83.3%
+[ZAKHARZAKHARZAKHARZAKHARZA    ]  86.7%
+[ZAKHARZAKHARZAKHARZAKHARZAK   ]  90.0%
+[ZAKHARZAKHARZAKHARZAKHARZAKH  ]  93.3%
+[ZAKHARZAKHARZAKHARZAKHARZAKHA ]  96.7%
+[ZAKHARZAKHARZAKHARZAKHARZAKHAR] 100.0%
+DONE
+Exit code: 0 | Elapsed (external): 0.953444 s
+
+2026-12-13T19:32:53+03:00 | Release | main.exe IVAN
+My number: 2411
+
+[                    ]   3.3%
+[I                   ]   6.7%
+[IV                  ]  10.0%
+[IV                  ]  13.3%
+[IVA                 ]  16.7%
+[IVAN                ]  20.0%
+[IVAN                ]  23.3%
+[IVANI               ]  26.7%
+[IVANIV              ]  30.0%
+[IVANIV              ]  33.3%
+[IVANIVA             ]  36.7%
+[IVANIVAN            ]  40.0%
+[IVANIVAN            ]  43.3%
+[IVANIVANI           ]  46.7%
+[IVANIVANIV          ]  50.0%
+[IVANIVANIV          ]  53.3%
+[IVANIVANIVA         ]  56.7%
+[IVANIVANIVAN        ]  60.0%
+[IVANIVANIVAN        ]  63.3%
+[IVANIVANIVANI       ]  66.7%
+[IVANIVANIVANIV      ]  70.0%
+[IVANIVANIVANIV      ]  73.3%
+[IVANIVANIVANIVA     ]  76.7%
+[IVANIVANIVANIVAN    ]  80.0%
+[IVANIVANIVANIVAN    ]  83.3%
+[IVANIVANIVANIVANI   ]  86.7%
+[IVANIVANIVANIVANIV  ]  90.0%
+[IVANIVANIVANIVANIV  ]  93.3%
+[IVANIVANIVANIVANIVA ]  96.7%
+[IVANIVANIVANIVANIVAN] 100.0%
+DONE
+Exit code: 0 | Elapsed (external): 0.954755 s
+
+2026-12-13T19:32:54+03:00 | Release | main.exe ""
+Name must not be empty.
+Exit code: 1 | Elapsed (external): 0.017244 s

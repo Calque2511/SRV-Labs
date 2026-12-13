@@ -1,0 +1,12 @@
+ЛР 6. Сеансы Windows Console Host (cmd.exe), 13 декабря 2026 г.
+Снимки сделаны во время запуска или после его завершения. Ниже приведён текст из буфера консоли.
+Сборки и контрольные суммы записаны в build-check.log.txt. Дополнительные запуски — в checks.log.txt.
+progress.png снят в процессе перерисовки той же строки, run.png — после DONE. Все 30 шагов дополнительного запуска есть в checks.log.txt.
+Символ > внутри шкалы в verification-2026-12-09.log.txt относится к прежней реализации.
+
+progress.png + run.png | Release | GCC 16.2.0
+2026-12-13T19:30:17+03:00 | main.exe | exit=0 (0x00000000)
+>main.exe
+My number: 2411
+[ZAKHARZAKHARZAKHARZAKHARZAKHAR] 100.0%
+DONE
