@@ -1,0 +1,95 @@
+ЛР 1. Сеансы Windows Console Host (cmd.exe), 13 декабря 2026 г.
+Снимки сделаны во время запуска или после его завершения. Ниже приведён текст из буфера консоли.
+Сборки и контрольные суммы записаны в build-check.log.txt. Дополнительные запуски — в checks.log.txt.
+Коды завершения исходного цикла в консоли показаны как знаковые числа Windows.
+Замеры на снимках не входят в новую выборку из пяти повторов каждого режима (checks.log.txt). Предыдущая серия в whole-process.log.txt сохранена.
+
+factorial_debug.png | Debug | MSVC 19.44.35230
+2026-12-13T19:29:39+03:00 | factorial.exe | exit=0 (0x00000000)
+>factorial.exe
+10! = 3628800
+Repeats = 10000000
+Elapsed time = 0.082 s
+
+threads_debug.png | Debug | GCC 16.2.0
+2026-12-13T19:29:40+03:00 | threads.exe | exit=0 (0x00000000)
+2026-12-13T19:29:41+03:00 | threads.exe | exit=0 (0x00000000)
+>threads.exe
+0 - both, 1 - sequential, 2 - parallel
+1
+Two sequential calls:
+Answers: 3628800, 3628800
+Sequential total = 0.193 s
+Sequential steady_clock = 0.193976 s
+
+>threads.exe
+0 - both, 1 - sequential, 2 - parallel
+2
+Two threads:
+Answers: 3628800, 3628800
+Parallel total = 0.135 s
+Parallel steady_clock = 0.134603 s
+
+factorial_release.png | Release | MSVC 19.44.35230
+2026-12-13T19:29:43+03:00 | factorial.exe | exit=0 (0x00000000)
+>factorial.exe
+10! = 3628800
+Repeats = 10000000
+Elapsed time = 0.031 s
+
+threads_release.png | Release | GCC 16.2.0
+2026-12-13T19:29:44+03:00 | threads.exe | exit=0 (0x00000000)
+2026-12-13T19:29:45+03:00 | threads.exe | exit=0 (0x00000000)
+>threads.exe
+0 - both, 1 - sequential, 2 - parallel
+1
+Two sequential calls:
+Answers: 3628800, 3628800
+Sequential total = 0.066 s
+Sequential steady_clock = 0.0656925 s
+
+>threads.exe
+0 - both, 1 - sequential, 2 - parallel
+2
+Two threads:
+Answers: 3628800, 3628800
+Parallel total = 0.037 s
+Parallel steady_clock = 0.0356146 s
+
+original_debug.png | Debug | GCC 16.2.0
+2026-12-13T19:37:21+03:00 | original.exe | exit=3 (0x00000003)
+2026-12-13T19:37:21+03:00 | original_fixed.exe | exit=0 (0x00000000)
+>original.exe
+4
+3
+2
+1
+0
+Exit code: 3
+
+>original_fixed.exe
+4
+3
+2
+1
+0
+Exit code: 0
+
+original.png | Release | GCC 16.2.0
+2026-12-13T19:37:22+03:00 | original.exe | exit=3221225477 (0xC0000005)
+2026-12-13T19:37:22+03:00 | original_fixed.exe | exit=0 (0x00000000)
+>original.exe
+4
+3
+2
+1
+0
+Exit code: -1073741819
+
+>original_fixed.exe
+4
+3
+2
+1
+0
+Exit code: 0

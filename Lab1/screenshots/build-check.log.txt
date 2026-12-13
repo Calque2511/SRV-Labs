@@ -1,0 +1,34 @@
+2026-12-13T19:27:39+03:00
+Windows 11 x64 (26300.10251) • CMake 4.4.4 • Ninja 1.13.2 • GCC 16.2.0 (MinGW-w64)
+Paths below are relative to the repository root. Out-of-tree build folders shown as build-<config>.
+97f8286f2ea9a125dfdd31dd483e3ca2cab85c46ead698cae5edbc97003305b7  CMakeLists.txt
+988478a2511d7043b47dfab14c2c97fdddc9139474843245958ee6f6bfb2d70f  factorial.cpp
+34f64155d5399fac4c995f54764d4765ac0767050e85a55fe4fcd5fc05c9e4fb  factorial_value.cpp
+5cc73d713b6fc4cc8b067376ceed312a98087980225355df3dff1aae49f78a8e  factorial_value.h
+63eba9c6a83aec8d680f01bf0c78184714e077378d9a6919c943acb347667118  original.cpp
+d69bbbaf89e76580ddb6b51b21d84b63f14a27d90fa21d57e18c4f1111bf7394  original_fixed.cpp
+f841639c85fea0004cb5542b6bc7e9a3e5095fa680192827b575b565aa40b893  threads.cpp
+$ cmake -S Lab1 -B Lab1/build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+Exit code: 0
+$ cmake --build Lab1/build-debug -j 4
+Exit code: 0
+34ed36de605a9281a08429a092a4688a79f69c2ba8f3b3ad8d117e287be9a9aa  Debug/factorial.exe
+b7d400ba6e470465198c79e4513b808ee2d0559b2bef1914b89dade5a8f9e8b8  Debug/original.exe
+81142b58ca7507d2b69447e24f7c126d3ed93e71696472d65333ae5c4d975b2e  Debug/original_fixed.exe
+13116a83c8d4b95161d06866c3f80d39f91b77fc743ef95a5f7d149aaf9e5938  Debug/threads.exe
+$ cmake -S Lab1 -B Lab1/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
+Exit code: 0
+$ cmake --build Lab1/build-release -j 4
+Exit code: 0
+3f7267d995fe2ecfc661ea7e0eecdf08ea8462eeca72e8c6a93717b9fcf38e28  Release/factorial.exe
+8c442e202a001ca4770a8badf67d58d3b98ad598ceecdf4160c60a31e1f5170d  Release/original.exe
+ce255fbf827773c83f0f9f05c03627a477f45fc64d290b96463bc6e31085d25d  Release/original_fixed.exe
+4607d8bfa6d5abfed5b686e03dfb3bc81cbd65977c83ba823387c6f0f33ea1d8  Release/threads.exe
+$ cmake -S Lab1 -B Lab1/build-msvc -G "Visual Studio 17 2022" -A x64
+Exit code: 0
+$ cmake --build Lab1/build-msvc --config Debug --target factorial
+Exit code: 0
+2f0ec4e9b718eb52cad8af22505c6f9ba007e0ec9d0d5a19d18257c869fab03b  MSVC/Debug/factorial.exe
+$ cmake --build Lab1/build-msvc --config Release --target factorial
+Exit code: 0
+1c9c759524c37de8d4d021f402e1235ceff60953145442b0457fcce87e5fcd5c  MSVC/Release/factorial.exe
