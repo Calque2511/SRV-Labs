@@ -1,0 +1,15 @@
+Проверка ЛР3, 13 декабря 2026 года.
+Среда: Windows, CMake 4.4.4, Ninja, GCC 16.2.0 (MinGW-w64).
+В Debug и Release выполнено по три полных запуска; все коды завершения 0.
+Для всех запусков проверены итоговые суммы при 0, 1, 2, 5, 100 и 101 монете.
+
+main.cpp SHA-256: 60107f83282c6437a44b0d1fef5089127363fb4830ff47a92fa3b5b10d0a6cf5
+CMakeLists.txt SHA-256: 5bbc8de9a2835d2f9be3aea37a698640db8f9b17d9a09e418522457a4a5d39a3
+
+Debug main.exe SHA-256: 361bec642ebb515478e97b7590512e212c06aaeeb1e2147d8e2b6dba50531463
+run_debug.log.txt: три полных запуска.
+
+Release main.exe SHA-256: 6152fe52d1d197a9a5a08a6cf1ed492a645a1deb7322b4a388d5edd47e14fd30
+run.log.txt: три полных запуска.
+
+run.png показывает фрагмент первого запуска Release; полный вывод сохранён в run.log.txt.

@@ -14,12 +14,14 @@ std::mutex m;
 
 void coin_sharing(std::string name, int& thief_coins, int& companion_coins) {
     while (true) {
-        std::unique_lock<std::mutex> lock(m);
-        if (coins == 0) break;
+        m.lock();
+        if (coins == 0) {
+            m.unlock();
+            break;
+        }
         bool my_turn = (name == "Bob") == bob_turn;
         if (!my_turn) {
-            lock.unlock();
-            std::this_thread::yield();
+            m.unlock();
             continue;
         }
         --coins;
@@ -31,6 +33,7 @@ void coin_sharing(std::string name, int& thief_coins, int& companion_coins) {
         }
         std::cout << name << ": " << thief_coins << " " << companion_coins
                   << ", left = " << coins << ", dead = " << dead_coins << '\n';
+        m.unlock();
     }
 }
 
