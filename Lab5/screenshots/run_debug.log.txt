@@ -49,5 +49,3 @@ Scenario 3: gluttony=3, efficiency=3
 Кук уволился сам!
 Eaten: 942 942 942
 Dishes: 3000 3000 3000
-
-\n
