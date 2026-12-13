@@ -1,0 +1,32 @@
+ЛР X. Сеансы Windows Console Host (cmd.exe), 13 декабря 2026 г.
+Снимки сделаны во время запуска или после его завершения. Ниже приведён текст из буфера консоли.
+Сборки и контрольные суммы записаны в build-check.log.txt. Дополнительные запуски — в checks.log.txt.
+В обоих сеансах запущен один и тот же файл Release/main.exe. Журналы run.log.txt и run_repeat.log.txt относятся к эксперименту 12.12.2026.
+
+run.png | Release | GCC 16.2.0
+2026-12-13T19:30:25+03:00 | main.exe | exit=0 (0x00000000)
+>main.exe
+Lock-free stack stress test
+N=80, h=0.05, seed=2411, duration=5 s
+Versions: 318
+Reader 1: 317 different versions, 39843614 checks total
+Reader 2: 318 different versions, 40643031 checks total
+Reader 3: 318 different versions, 40000357 checks total
+Reader 4: 318 different versions, 40296240 checks total
+Consistency errors: 0
+Average memory: 5009 KB
+Peak memory: 5108 KB
+
+run_repeat.png | Release | GCC 16.2.0
+2026-12-13T19:30:31+03:00 | main.exe | exit=0 (0x00000000)
+>main.exe
+Lock-free stack stress test
+N=80, h=0.05, seed=2411, duration=5 s
+Versions: 316
+Reader 1: 316 different versions, 41045956 checks total
+Reader 2: 316 different versions, 41864526 checks total
+Reader 3: 316 different versions, 41854394 checks total
+Reader 4: 316 different versions, 40144408 checks total
+Consistency errors: 0
+Average memory: 3863 KB
+Peak memory: 3888 KB

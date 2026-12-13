@@ -1,0 +1,15 @@
+2026-12-13T19:28:34+03:00
+Windows 11 x64 (26300.10251) • CMake 4.4.4 • Ninja 1.13.2 • GCC 16.2.0 (MinGW-w64)
+Paths below are relative to the repository root. Out-of-tree build folders shown as build-<config>.
+7ec63b1fd67e3ca6785eaafc983f165998914dde35f195a6cf971b9fa1dd7d2d  CMakeLists.txt
+846f07a86979d0e717a7af095d1f9211f4837d37b4ad169947e038ee222a6518  main.cpp
+$ cmake -S LabX -B LabX/build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+Exit code: 0
+$ cmake --build LabX/build-debug -j 4
+Exit code: 0
+42e2a3e07601ff0c158e8ef0516bd9c5c7fe7dfb5ea3c49f3a93e720419308e0  Debug/main.exe
+$ cmake -S LabX -B LabX/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
+Exit code: 0
+$ cmake --build LabX/build-release -j 4
+Exit code: 0
+1fa384300a51e6d3100fb71efb5516f1dc6c19e3a24ef080858992d53f9d49db  Release/main.exe
