@@ -1,6 +1,5 @@
 $ main.exe
 My number: 2411
-
 [Z                             ]   3.3%
 [ZA                            ]   6.7%
 [ZAK                           ]  10.0%
@@ -32,5 +31,4 @@ My number: 2411
 [ZAKHARZAKHARZAKHARZAKHARZAKHA ]  96.7%
 [ZAKHARZAKHARZAKHARZAKHARZAKHAR] 100.0%
 DONE
-
 Exit code: 0

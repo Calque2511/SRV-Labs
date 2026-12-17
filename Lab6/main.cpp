@@ -44,12 +44,8 @@ void print_progress(int current, int total, std::string_view name) {
     std::cout.flush();
 }
 
-int main(int argc, char* argv[]) {
-    const std::string_view name = argc > 1 ? argv[1] : "ZAKHAR";
-    if (name.empty()) {
-        std::cerr << "Name must not be empty.\n";
-        return 1;
-    }
+int main() {
+    const std::string_view name = "ZAKHAR";
     auto show_number = [](int number) -> Task {
         std::cout << "My number: " << number << '\n';
         co_return;
